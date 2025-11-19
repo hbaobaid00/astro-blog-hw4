@@ -57,7 +57,6 @@ npm run preview
 ## Features
 
 - Fast, static site (no JS required)
-- SEO-friendly pages
 - Markdown-powered blog system
 - Auto-generated blog routes
 - Global header/footer layout
@@ -71,4 +70,4 @@ npm run preview
 
 ## Deployment
 
-Link to the Deployed site can be found here!
+Link to the Deployed site can be found [here](https://astro-site-hw4.netlify.app/)!
