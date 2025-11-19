@@ -1,14 +1,15 @@
 # Hisham’s Astro Blog
 
+[https://astro-site-hw4.netlify.app/](https://astro-site-hw4.netlify.app/)
+
 This is a simple and fast static blog site built with **Astro**. The goal of this project is to practice building static sites, using layouts, Markdown content, and exploring features like the View Transition API.
 
 ## Tech Stack
 
-- **Astro** – Static Site Generator (0kb JS by default)
+- **Astro** – Static Site Generator
 - **Markdown** – For writing blog posts
 - **Astro Content Collections** – For validating post metadata
 - **CSS** – Global styling included in `global.css`
-- **(Optional)** View Transition API – For smooth page transitions (experimental)
 
 ## Project Structure
 
