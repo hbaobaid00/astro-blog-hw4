@@ -1,0 +1,55 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+const { title = "My Astro Blog" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="view-transition" content="same-origin" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="page-container" style="view-transition-name: page">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- View Transition MPA script -->
+    <script is:inline>
+      if (document.startViewTransition) {
+        console.log("💡 View Transition JS Loaded!");
+
+        document.addEventListener("astro:page-load", () => {
+          console.log("Page Loaded:", window.location.href);
+        });
+
+        document.addEventListener("click", (event) => {
+          const link = event.target.closest("a");
+          if (!link) return;
+
+          if (link.target === "_blank" || link.origin !== window.location.origin) {
+            return;
+          }
+
+          event.preventDefault();
+
+          document.startViewTransition(() => {
+            window.location.href = link.href;
+          });
+        });
+      } else {
+        console.log("View Transition API not supported.");
+      }
+    </script>
+  </body>
+</html>
